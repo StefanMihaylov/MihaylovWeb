@@ -2,7 +2,7 @@
   "openapi": "3.0.4",
   "info": {
     "title": "Other API",
-    "description": "Miscellaneous Endpoints API | ApiName = Mihaylov.Api.Other, Version = 0.4.0",
+    "description": "Miscellaneous Endpoints API | ApiName = Mihaylov.Api.Other, Version = 0.5.0",
     "version": "v1"
   },
   "servers": [

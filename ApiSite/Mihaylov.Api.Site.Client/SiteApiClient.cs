@@ -38,6 +38,18 @@ namespace Mihaylov.Api.Site.Client
             return PersonsAsync(request.AccountTypeId, request.StatusId, request.Name,
                 request.AccountName, request.AccountNameExact, request.Page, pageSize);
         }
+
+        public async Task<IHealthResponse> GetHealthAsync()
+        {
+            try
+            {
+                return await this.HealthDependenciesAsync().ConfigureAwait(false);
+            }
+            catch (SwaggerException<HealthResponse> ex)
+            {
+                return ex.Result;
+            }
+        }
     }
 
     public partial class ModuleInfo : IModuleInfo
@@ -47,6 +59,10 @@ namespace Mihaylov.Api.Site.Client
     public partial class DependencyNodeFlat : IDependencyNodeFlat
     {
         Common.DependencyKind IDependencyNodeFlat.Kind => (Common.DependencyKind)(int)Kind;
+    }
+
+    public partial class HealthResponse : IHealthResponse
+    {
     }
 
     public partial class Pager : IPager

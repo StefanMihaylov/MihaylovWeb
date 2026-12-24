@@ -8,7 +8,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<Version>0.4.0</Version>
+		<Version>0.5.0</Version>
 		<PackageId>Mihaylov.UI.Mvc.Home</PackageId>
 		<Description>Home Mvc UI</Description>
 		<Authors>Mihaylov</Authors>
@@ -22,9 +22,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Mihaylov.Common.Auth" Version="0.2.1-1" />
-		<PackageReference Include="Mihaylov.Common.Host" Version="0.2.3-12" />
-		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1-4" />
+		<PackageReference Include="Mihaylov.Common.Host" Version="0.2.3" />
+		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1" />
 	</ItemGroup>
 
 	<ItemGroup>

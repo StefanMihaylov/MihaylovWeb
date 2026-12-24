@@ -31,6 +31,18 @@ namespace Mihaylov.Api.Gear.Client
             var flat = await this.DependenciesGetInfoAsync();
             return flat.ToTreeModel();
         }
+
+        public async Task<IHealthResponse> GetHealthAsync()
+        {
+            try
+            {
+                return await this.HealthDependenciesAsync().ConfigureAwait(false);
+            }
+            catch (SwaggerException<HealthResponse> ex)
+            {
+                return ex.Result;
+            }
+        }
     }
 
     public partial class ModuleInfo : IModuleInfo
@@ -40,6 +52,10 @@ namespace Mihaylov.Api.Gear.Client
     public partial class DependencyNodeFlat : IDependencyNodeFlat
     {
         Common.DependencyKind IDependencyNodeFlat.Kind => (Common.DependencyKind)(int)Kind;
+    }
+
+    public partial class HealthResponse : IHealthResponse
+    {
     }
 
     public interface ISmallItem
