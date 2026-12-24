@@ -18,8 +18,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="Mihaylov.Common.Auth" Version="0.2.1-1" />
-	  <PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-4" />
+	  <PackageReference Include="Mihaylov.Common.Auth" Version="0.2.1" />
+	  <PackageReference Include="Mihaylov.Common.Core" Version="0.2.1" />
 	</ItemGroup>
 
 	<!--
