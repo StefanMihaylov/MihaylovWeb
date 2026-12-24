@@ -37,6 +37,9 @@ namespace Mihaylov.Api.Site
                 };
             });
 
+            services.AddHealthChecks()
+                    .AddDbContextCheck<SiteDbContext>("Site DB", tags: [HealthCheckExtensions.ReadyTag]);
+
             services.AddModuleInfo();
             services.AddEndpointsApiExplorer();
             services.AddMemoryCache();

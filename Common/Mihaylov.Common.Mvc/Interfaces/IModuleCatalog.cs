@@ -42,4 +42,11 @@ public interface IModuleCatalog
     /// <param name="factory">The factory used to create service scopes.</param>
     /// <returns>A task that represents the asynchronous operation. The task result contains the module dependencies.</returns>
     Task<IEnumerable<ComponentDependencies>> GetModuleDependenciesAsync(IServiceScopeFactory factory);
+
+    /// <summary>
+    /// Retrieves the health status of all modules.
+    /// </summary>
+    /// <param name="factory">The service scope factory used to resolve module dependencies.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the health status of each module.</returns>
+    Task<IEnumerable<ModuleHealth>> GetModuleHealthAsync(IServiceScopeFactory factory);
 }

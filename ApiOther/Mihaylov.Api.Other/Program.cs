@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Mihaylov.Api.Other.Contracts.Cluster.Interfaces;
 using Mihaylov.Api.Other.Database.Cluster;
 using Mihaylov.Api.Other.Database.Shows;
 using Mihaylov.Common;
@@ -36,6 +37,11 @@ namespace Mihaylov.Api.Other
                     return new BadRequestObjectResult(actionContext.ModelState);
                 };
             });
+
+            services.AddHealthChecks()
+                    .AddDbContextCheck<MihaylovOtherShowDbContext>("Show DB", tags: [HealthCheckExtensions.ReadyTag])
+                    .AddDbContextCheck<MihaylovOtherClusterDbContext>("Cluster DB", tags: [HealthCheckExtensions.ReadyTag])
+                    .AddClientCheck<INexusApiService>("Nexus", c => c.IsHealthyAsync(), tags: [HealthCheckExtensions.DependenciesTag]);
 
             services.AddModuleInfo();
             services.AddEndpointsApiExplorer();

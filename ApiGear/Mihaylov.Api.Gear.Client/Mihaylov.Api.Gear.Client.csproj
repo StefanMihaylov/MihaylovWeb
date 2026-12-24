@@ -19,10 +19,14 @@
 		<Deterministic>true</Deterministic>
 	</PropertyGroup>
 
+	<PropertyGroup>
+		<ApiSwaggerFile>$(MSBuildProjectDirectory)\swagger.json</ApiSwaggerFile>
+	</PropertyGroup>
+
 	<ItemGroup>
-		<PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-1" /> 
+		<PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-4" /> 
 		<PackageReference Include="Mihaylov.Common.Http" Version="0.2.1-1" /> 
-		<PackageReference Include="NSwag.MSBuild" Version="14.7.1">
+		<PackageReference Include="NSwag.MSBuild" Version="14.8.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

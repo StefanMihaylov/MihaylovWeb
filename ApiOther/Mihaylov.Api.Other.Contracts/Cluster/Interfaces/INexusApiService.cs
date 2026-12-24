@@ -12,6 +12,8 @@ namespace Mihaylov.Api.Other.Contracts.Cluster.Interfaces
 
         Task<DependencyNode> GetNugetPackageAsync(string packageName, string version, string framework);
 
+        Task<bool> IsHealthyAsync();
+
         Task ClearImages();
 
         Task<bool> DeleteDockerImageAsync(string imageId);

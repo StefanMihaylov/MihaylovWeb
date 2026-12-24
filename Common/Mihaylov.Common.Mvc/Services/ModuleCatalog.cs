@@ -50,4 +50,10 @@ public class ModuleCatalog(IEnumerable<IUiModule> modules) : IModuleCatalog
 
         return result;
     }
+
+    /// <inheritdoc />
+    public async Task<IEnumerable<ModuleHealth>> GetModuleHealthAsync(IServiceScopeFactory factory)
+    {
+        return await Task.WhenAll(Modules.Select(m => m.GetHealthAsync(factory))).ConfigureAwait(false);
+    }
 }

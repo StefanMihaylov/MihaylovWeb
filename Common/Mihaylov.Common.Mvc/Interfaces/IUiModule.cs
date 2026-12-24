@@ -51,4 +51,11 @@ public interface IUiModule
     /// <param name="factory">The service scope factory used to resolve the component dependencies.</param>
     /// <returns>A task that resolves to the component dependencies for the current scope.</returns>
     Task<ComponentDependencies> GetDependenciesAsync(IServiceScopeFactory factory);
+
+    /// <summary>
+    /// Gets the current health status of the module.
+    /// </summary>
+    /// <param name="factory">The factory used to create the service scope for evaluating module health.</param>
+    /// <returns>A task that represents the asynchronous operation and contains the module health status.</returns>
+    Task<ModuleHealth> GetHealthAsync(IServiceScopeFactory factory);
 }

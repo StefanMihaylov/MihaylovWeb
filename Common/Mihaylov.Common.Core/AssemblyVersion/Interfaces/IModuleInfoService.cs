@@ -28,5 +28,11 @@ namespace Mihaylov.Common
         /// </summary>
         /// <returns>A task that resolves to the root dependency node for the current module.</returns>
         Task<DependencyNode> GetDependenciesAsync();
+
+        /// <summary>
+        /// Determines whether the service is healthy.
+        /// </summary>
+        /// <returns>A task that represents the health check. The task result contains the health response.</returns>
+        Task<IHealthResponse> GetHealthAsync();
     }
 }

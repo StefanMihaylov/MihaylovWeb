@@ -25,9 +25,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1-1" />
+		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1-4" />
 		<!--<PackageReference Include="Mihaylov.Api.Users.Client" Version="0.4.0" />-->
-		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.14" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.16" />
 	</ItemGroup>
 
 	<ItemGroup>

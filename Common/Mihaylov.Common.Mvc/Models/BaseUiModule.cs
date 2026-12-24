@@ -16,6 +16,8 @@ namespace Mihaylov.Common
     /// <param name="partialViewName">The name of the partial view of the module, or null when it has none.</param>
     public abstract class BaseUiModule(string name, Type serviceType, bool isIdentity = false, string partialViewName = null) : IUiModule
     {
+        private static readonly TimeSpan HealthTimeout = TimeSpan.FromSeconds(5);
+
         private readonly Type _serviceType = serviceType;
 
         /// <inheritdoc />
@@ -73,6 +75,24 @@ namespace Mihaylov.Common
             var uiInfo = DependencyScanner.Scan(this.GetType().Assembly);
 
             return new ComponentDependencies(serverData, uiInfo);
+        }
+
+        /// <inheritdoc />
+        public virtual async Task<ModuleHealth> GetHealthAsync(IServiceScopeFactory factory)
+        {
+            ValidateServiceType();
+
+            try
+            {
+                var health = await UseServiceAsync(factory, s => s.GetHealthAsync())
+                                   .WaitAsync(HealthTimeout).ConfigureAwait(false);
+
+                return ModuleHealth.From(Name, health);
+            }
+            catch (Exception)
+            {
+                return ModuleHealth.Unreachable(Name);   // host down, timeout, untyped 502, or the Gear/Site/Users stubs returning null
+            }
         }
 
         private void ValidateServiceType()

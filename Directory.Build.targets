@@ -23,22 +23,23 @@
 		</ItemGroup>
 	</Target>
 
-	<!--<Target Name="EmbedApiVersion" BeforeTargets="GetAssemblyAttributes" Condition="Exists('$(ApiSwaggerFile)')">
+	<Target Name="EmbedSwaggerReference" BeforeTargets="GetAssemblyAttributes"
+        Condition="'$(SkipDependencyAttributes)' != 'true' and '$(ApiSwaggerFile)' != '' and Exists('$(ApiSwaggerFile)')">
 		<PropertyGroup>
 			<_SwaggerText>$([System.IO.File]::ReadAllText('$(ApiSwaggerFile)'))</_SwaggerText>
-			<_ApiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_SwaggerText), 'API version ([^"\\\s]+)').Groups[1].Value)</_ApiVersion>
-			<_ApiName>$([System.IO.Path]::GetFileNameWithoutExtension('$(ApiProject)'))</_ApiName>
+			<_ApiName>$([System.Text.RegularExpressions.Regex]::Match($(_SwaggerText), 'ApiName = ([^,"]+), Version = ').Groups[1].Value)</_ApiName>
+			<_ApiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_SwaggerText), 'ApiName = [^,"]+, Version = ([^"\\\s]+)').Groups[1].Value)</_ApiVersion>
 		</PropertyGroup>
-		<ItemGroup>
+
+		<Warning Condition="'$(_ApiName)' == ''"
+				 Text="No 'ApiName = ..., Version = ...' text in $(ApiSwaggerFile). Re-export the swagger file." />
+
+		<ItemGroup Condition="'$(_ApiName)' != ''">
 			<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
-				<_Parameter1>ApiName</_Parameter1>
-				<_Parameter2>$(_ApiName)</_Parameter2>
-			</AssemblyAttribute>
-			<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
-				<_Parameter1>ApiVersion</_Parameter1>
-				<_Parameter2>$(_ApiVersion)</_Parameter2>
+				<_Parameter1>SwaggerReferences</_Parameter1>
+				<_Parameter2>$(_ApiName)|$(_ApiVersion)</_Parameter2>
 			</AssemblyAttribute>
 		</ItemGroup>
-	</Target>-->
+	</Target>
 	
 </Project>

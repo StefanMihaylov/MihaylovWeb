@@ -64,6 +64,11 @@ public class HomeUiModule : BaseUiModule, IUiModule
         return Task.FromResult(new ComponentDependencies(serverData, uiInfo));
     }
 
+    public override Task<ModuleHealth> GetHealthAsync(IServiceScopeFactory factory)
+    {
+        return Task.FromResult(ModuleHealth.Healthy(Name));
+    }
+
     public override IEnumerable<MenuItem> Menus =>
         [
             new MenuItem(1, "", new MenuRoute<HomeController>(c => c.Index()), AccessLevel.Public, "fa-home", null, false, true), // "bi-house-door-fill"

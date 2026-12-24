@@ -35,6 +35,9 @@ namespace Mihaylov.Api.Gear
                 };
             });
 
+            services.AddHealthChecks()
+                    .AddDbContextCheck<MihaylovGearDbContext>("Gear DB", tags: [HealthCheckExtensions.ReadyTag]);
+
             services.AddModuleInfo();
             services.AddEndpointsApiExplorer();
 

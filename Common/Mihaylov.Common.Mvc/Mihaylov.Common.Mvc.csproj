@@ -19,11 +19,11 @@
 
 	<ItemGroup>
 	  <PackageReference Include="Mihaylov.Common.Auth" Version="0.2.1-1" />
-	  <PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-1" />
+	  <PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-4" />
 	</ItemGroup>
 
 	<!--
-	dotnet pack D:\Github\MihaylovWeb\Common\Mihaylov.Common.Mvc\Mihaylov.Common.Mvc.csproj -p:Version=0.2.1-1 -c Release -o D:\Github\_NugetPrerease 
+	dotnet pack D:\Github\MihaylovWeb\Common\Mihaylov.Common.Mvc\Mihaylov.Common.Mvc.csproj -p:Version=0.2.1-4 -c Release -o D:\Github\_NugetPrerease 
 	-->
 
 </Project>

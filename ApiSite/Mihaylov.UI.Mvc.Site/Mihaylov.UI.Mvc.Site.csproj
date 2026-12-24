@@ -23,7 +23,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Mihaylov.Common.Auth" Version="0.2.1-1" />
-		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1-1" />
+		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1-4" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -31,7 +31,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Common\Mihaylov.Common.Mvc\Mihaylov.Common.Mvc.csproj" />
 		<ProjectReference Include="..\Mihaylov.Api.Site.Client\Mihaylov.Api.Site.Client.csproj" />
 	</ItemGroup>
 	

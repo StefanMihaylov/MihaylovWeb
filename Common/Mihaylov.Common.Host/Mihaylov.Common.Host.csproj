@@ -13,14 +13,14 @@
 
 	<ItemGroup>
 		<PackageReference Include="Mihaylov.Common.Auth" Version="0.2.1-1" />		
-		<PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-1" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />		
+		<PackageReference Include="Mihaylov.Common.Core" Version="0.2.1-4" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />		
 		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
 		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="11.0.1" />
 	</ItemGroup>
 
 	<!--
-	dotnet pack D:\Github\MihaylovWeb\Common\Mihaylov.Common.Host\Mihaylov.Common.Host.csproj -p:Version=0.2.3-2 -c Release -o D:\Github\_NugetPrerease 
+	dotnet pack D:\Github\MihaylovWeb\Common\Mihaylov.Common.Host\Mihaylov.Common.Host.csproj -p:Version=0.2.3-12 -c Release -o D:\Github\_NugetPrerease 
 	-->
 
 </Project>

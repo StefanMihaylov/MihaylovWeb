@@ -80,6 +80,14 @@ namespace Mihaylov.Api.Other.Data.Cluster
             return nuget;
         }
 
+        public async Task<bool> IsHealthyAsync()
+        {
+            var response = await GetResponse<string, string, string, string>(
+                    HttpMethod.Get, "/service/rest/v1/status", null, "GetStatus", x => x, e => e).ConfigureAwait(false);
+
+            return response.IsSuccessful;
+        }
+
         public async Task ClearImages()
         {
             var imageResponse = await GetDockerImagesAsync().ConfigureAwait(false);

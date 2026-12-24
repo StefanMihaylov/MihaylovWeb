@@ -21,7 +21,7 @@ namespace Mihaylov.Users.Server
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddSwaggerCustom("v1", "v1", "Users API", null, true);
+            services.AddSwaggerCustom("v1", "v1", "Users API", "Users API", true);
 
             services.AddDatabaseDeveloperPageExceptionFilter();
             services.AddControllers();
@@ -69,6 +69,10 @@ namespace Mihaylov.Users.Server
 
             services.MigrateDatabase<MihaylovUsersDbContext>(true);
             services.InitializeUsersDb(UserConstants.AdminRole);
+
+            services.AddHealthChecks()
+                    .AddDbContextCheck<MihaylovUsersDbContext>("Users DB", tags: [HealthCheckExtensions.ReadyTag]);
+
             services.AddModuleInfo();
         }
 

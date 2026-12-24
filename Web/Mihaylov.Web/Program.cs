@@ -1,9 +1,12 @@
+using System;
 using System.Net;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Mihaylov.Common;
 using Mihaylov.UI.Mvc.Gear;
@@ -70,6 +73,14 @@ namespace Mihaylov.Web
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.MapRazorPages();
+
+            app.MapGet("/health/status", async (HealthCheckService health, IMemoryCache cache) =>
+                Results.Ok(await cache.GetOrCreateAsync("health-status", async entry =>
+                {
+                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(15);
+                    return (await health.CheckHealthAsync()).Status == HealthStatus.Healthy;
+                })));
+
             app.MapHub<ScanProgressHub>(ScanProgressHub.HUB_PATH);
 
             app.Run();
@@ -108,6 +119,9 @@ namespace Mihaylov.Web
                 c.Add(new SiteUiModule());
                 c.Add(new GearUiModule());
             });
+
+            services.AddHealthChecks()
+                    .AddModuleHealthChecks();
         }
     }
 }
