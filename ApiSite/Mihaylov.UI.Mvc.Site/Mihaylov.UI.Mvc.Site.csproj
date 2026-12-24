@@ -23,14 +23,11 @@
 
 	<ItemGroup>
 		<PackageReference Include="Mihaylov.Common.Mvc" Version="0.2.1" />
+		<PackageReference Include="Mihaylov.Api.Site.Client" Version="0.5.0" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\Mihaylov.Api.Site.Client\Mihaylov.Api.Site.Client.csproj" />
-	</ItemGroup>
-	
 </Project>

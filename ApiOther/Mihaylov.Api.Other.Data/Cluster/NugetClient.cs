@@ -22,7 +22,7 @@ namespace Mihaylov.Api.Other.Data.Cluster
         public async Task<IEnumerable<DependencyNode>> GetMetadataAsync(string repositoryUrl, CancellationToken ct)
         {
             var logger = NullLogger.Instance;
-            using var cache = new SourceCacheContext();
+            using var cache = new SourceCacheContext() { NoCache = true };
             var source = new PackageSource(repositoryUrl);
 
             var repo = Repository.Factory.GetCoreV3(source);
