@@ -1,4 +1,5 @@
-﻿using System.Net.Http;
+﻿using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Mihaylov.Common;
@@ -29,6 +30,18 @@ namespace Mihaylov.Api.Users.Client
             var flat = await this.DependenciesGetInfoAsync();
             return flat.ToTreeModel();
         }
+
+        public async Task<IHealthResponse> GetHealthAsync()
+        {
+            try
+            {
+                return await this.HealthDependenciesAsync().ConfigureAwait(false);
+            }
+            catch (SwaggerException<HealthResponse> ex)
+            {
+                return ex.Result;
+            }
+        }
     }
 
     public partial class ModuleInfo : IModuleInfo
@@ -38,6 +51,10 @@ namespace Mihaylov.Api.Users.Client
     public partial class DependencyNodeFlat : IDependencyNodeFlat
     {
         Common.DependencyKind IDependencyNodeFlat.Kind => (Common.DependencyKind)(int)Kind;
+    }
+
+    public partial class HealthResponse : IHealthResponse
+    {
     }
 
     public partial class LoginRequestModel

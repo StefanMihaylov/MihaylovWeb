@@ -19,11 +19,11 @@
 
 	<PropertyGroup>
 		<Product>Mihaylov.Api.Users</Product>
-		<Version>0.4.1</Version>
+		<Version>0.5.0</Version>
 	</PropertyGroup>
 	
   <ItemGroup>
-	<PackageReference Include="Mihaylov.Common.Host" Version="0.2.3-12" />
+	<PackageReference Include="Mihaylov.Common.Host" Version="0.2.3" />
 	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

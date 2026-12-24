@@ -2,7 +2,7 @@
   "openapi": "3.0.4",
   "info": {
     "title": "Users API",
-    "description": "Users API | ApiName = Mihaylov.Api.Users, Version = 0.4.1",
+    "description": "Users API | ApiName = Mihaylov.Api.Users, Version = 0.5.0",
     "version": "v1"
   },
   "servers": [
