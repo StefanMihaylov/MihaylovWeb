@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -23,9 +24,8 @@ namespace Mihaylov.Api.Other.Data.Cluster
         {
             var logger = NullLogger.Instance;
             using var cache = new SourceCacheContext() { NoCache = true };
-            var source = new PackageSource(repositoryUrl);
 
-            var repo = Repository.Factory.GetCoreV3(source);
+            var repo = CreateRepository(repositoryUrl);
 
             var search = await repo.GetResourceAsync<PackageSearchResource>();
             var results = await search.SearchAsync("", new SearchFilter(includePrerelease: true), 0, 100, logger, ct);
@@ -57,10 +57,9 @@ namespace Mihaylov.Api.Other.Data.Cluster
             string framework, CancellationToken ct)
         {
             var logger = NullLogger.Instance;
-            using var cache = new SourceCacheContext();
-            var source = new PackageSource(repositoryUrl);
+            using var cache = new SourceCacheContext() { NoCache = true };
 
-            var repo = Repository.Factory.GetCoreV3(source);
+            var repo = CreateRepository(repositoryUrl);
             var metadataResource = await repo.GetResourceAsync<PackageMetadataResource>();
 
             var identity = new PackageIdentity(packageName, NuGetVersion.Parse(version));
@@ -116,6 +115,17 @@ namespace Mihaylov.Api.Other.Data.Cluster
             {
                 return NuGetFramework.Parse(framework);  // "net8.0", "netstandard2.1"
             }
+        }
+
+        private static SourceRepository CreateRepository(string repositoryUrl)
+        {
+            var source = new PackageSource(repositoryUrl)
+            {
+                // only the local Nexus, never nuget.org
+                DisableTLSCertificateValidation = !string.Equals(repositoryUrl, NUGET_URL, StringComparison.OrdinalIgnoreCase),
+            };
+
+            return Repository.Factory.GetCoreV3(source);
         }
     }
 }

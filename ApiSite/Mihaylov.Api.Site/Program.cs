@@ -55,7 +55,7 @@ namespace Mihaylov.Api.Site
             services.AddHttpContextAccessor();
             services.AddDatabase<SiteDbContext>(sp => sp.GetUser()?.GetName(), opt =>
                     {
-                        opt.ServerAddress = Config.GetEnvironmentVariable("DB_Site_Address", "192.168.1.100");
+                        opt.ServerAddress = Config.GetEnvironmentVariable("DB_Site_Address", "");
                         opt.DatabaseName = Config.GetEnvironmentVariable("DB_Site_Name", "Mihaylov_SiteDb");
                         opt.UserName = Config.GetEnvironmentVariable("DB_Site_UserName", "");
                         opt.Password = Config.GetEnvironmentVariable("DB_Site_Password", "");

@@ -53,7 +53,7 @@ namespace Mihaylov.Api.Other
             services.AddHttpContextAccessor();
             services.AddOtherDatabase(sp => sp.GetUser()?.GetName(), opt =>
                 {
-                    opt.ServerAddress = Config.GetEnvironmentVariable("DB_Other_Address", "192.168.1.100");
+                    opt.ServerAddress = Config.GetEnvironmentVariable("DB_Other_Address", "");
                     opt.DatabaseName = Config.GetEnvironmentVariable("DB_Other_Name", "Mihaylov_OtherDb");
                     opt.UserName = Config.GetEnvironmentVariable("DB_Other_UserName", "");
                     opt.Password = Config.GetEnvironmentVariable("DB_Other_Password", "");

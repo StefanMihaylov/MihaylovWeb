@@ -32,13 +32,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Mihaylov.UI.Mvc.Gear" Version="0.5.0" />
+		<PackageReference Include="Mihaylov.UI.Mvc.Other" Version="0.5.0" />
+		<PackageReference Include="Mihaylov.UI.Mvc.Site" Version="0.5.0" />
 		<PackageReference Include="Mihaylov.UI.Mvc.Users" Version="0.5.0" />
 	</ItemGroup>
 	
 	<ItemGroup>
-	  <ProjectReference Include="..\..\ApiGear\Mihaylov.UI.Mvc.Gear\Mihaylov.UI.Mvc.Gear.csproj" />
-	  <ProjectReference Include="..\..\ApiOther\Mihaylov.UI.Mvc.Other\Mihaylov.UI.Mvc.Other.csproj" />
-	  <ProjectReference Include="..\..\ApiSite\Mihaylov.UI.Mvc.Site\Mihaylov.UI.Mvc.Site.csproj" />
 	  <ProjectReference Include="..\Mihaylov.UI.Mvc.Home\Mihaylov.UI.Mvc.Home.csproj" />
 	</ItemGroup>
 
