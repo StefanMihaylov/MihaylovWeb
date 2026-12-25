@@ -25,7 +25,7 @@
     <Project Path="ApiSite/Mihaylov.UI.Mvc.Site/Mihaylov.UI.Mvc.Site.csproj" Id="89a7d4c6-596d-485a-8f53-71b4ab3be7a5" />
   </Folder>
   <Folder Name="/Web/">
-    <Project Path="Common/Mihaylov.Web.Mvc.Contracts/Mihaylov.Web.Mvc.Contracts.csproj" Id="a28a48fb-ddae-4ed6-bb25-ac9eab49746d" />
+    <File Path="Directory.Build.targets" />
     <Project Path="Web/Mihaylov.UI.Mvc.Home/Mihaylov.UI.Mvc.Home.csproj" Id="fbea7f05-e7d3-4dc6-88b4-b643f42e79d8" />
     <Project Path="Web/Mihaylov.Web/Mihaylov.Web.csproj" />
   </Folder>

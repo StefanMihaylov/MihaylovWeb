@@ -6,10 +6,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Mihaylov.Common;
 using Mihaylov.UI.Mvc.Home.Models.Home;
 using Mihaylov.UI.Mvc.Home.Models.Media;
+using Mihaylov.UI.Mvc.Home.Services;
 
 namespace Mihaylov.UI.Mvc.Home.Controllers
 {
-    public class HomeController(IServiceScopeFactory factory, IModuleCatalog catalog) : Controller
+    public class HomeController(IServiceScopeFactory factory, IModuleCatalog catalog, IModuleDependencyService dependencyService) : Controller
     {
         public IActionResult Index()
         {
@@ -31,11 +32,7 @@ namespace Mihaylov.UI.Mvc.Home.Controllers
         [AdminAuthorize]
         public async Task<IActionResult> Dependencies()
         {
-            var dependencies = await catalog.GetModuleDependenciesAsync(factory).ConfigureAwait(false);
-
-            var result = catalog.Modules
-                                .Zip(dependencies, (module, component) => new ModuleDependenciesModel(module.Name, component))
-                                .ToList();
+            var result = await dependencyService.GetAsync().ConfigureAwait(false);
 
             return View(result);
         }
@@ -47,6 +44,14 @@ namespace Mihaylov.UI.Mvc.Home.Controllers
             {
                 RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
             });
+        }
+
+        [AdminAuthorize]
+        public async Task<IActionResult> VersionCheck()
+        {
+            var result = await dependencyService.GetApiVersionChecks().ConfigureAwait(false);
+
+            return Json(result);
         }
     }
 }

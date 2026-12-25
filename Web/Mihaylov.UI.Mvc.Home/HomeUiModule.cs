@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Mihaylov.Api;
 using Mihaylov.Api.Site.Contracts.Helpers.Models;
@@ -8,6 +8,7 @@ using Mihaylov.Common;
 using Mihaylov.UI.Mvc.Home.Controllers;
 using Mihaylov.UI.Mvc.Home.Hubs;
 using Mihaylov.UI.Mvc.Home.Models.Configs;
+using Mihaylov.UI.Mvc.Home.Services;
 
 namespace Mihaylov.UI.Mvc.Home;
 
@@ -35,6 +36,8 @@ public class HomeUiModule : BaseUiModule, IUiModule
 
         services.AddSignalR();
         services.AddProgressBar<ScanProgressHub, ScanProgressModel>();
+
+        services.AddScoped<IModuleDependencyService, ModuleDependencyService>();
     }
 
     public override Task<ComponentModuleInfo> GetModuleInfoAsync(IServiceScopeFactory factory)
